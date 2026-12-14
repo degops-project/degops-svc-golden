@@ -15,13 +15,22 @@ if ! command -v snyk >/dev/null 2>&1; then
   exit 1
 fi
 
+if ! command -v gosec >/dev/null 2>&1; then
+  echo "Error: gosec no está instalado o no está en PATH." >&2
+  exit 1
+fi
+
 # Escanea únicamente los cambios preparados para evitar revisar el historial.
 echo "[pre-commit] Ejecutando escaneo de secretos con gitleaks..."
 gitleaks protect --staged --redact --verbose
 
 # SAST completo: analiza el código fuente con Snyk Code.
 echo "[pre-commit] Ejecutando SAST completo con snyk code test..."
-snyk code test
+snyk code test --min
+
+# SAST con gosec: analiza todo el código y solo falla por severidad alta.
+echo "[pre-commit] Ejecutando SAST con gosec (severity high)..."
+gosec -severity high ./...
 
 # SCA: solo se ejecuta cuando go.sum está preparado para commit.
 if git diff --cached --name-only --diff-filter=ACMR -- 'go.sum' | grep -q .; then
