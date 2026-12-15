@@ -1,12 +1,12 @@
 tests:
-	go test -v --count=1 ./...
+	bash bin/app/tests.sh
 
 git-hook:
-	cp etc/pre-commit .git/hooks/pre-commit
-	chmod +x .git/hooks/pre-commit
+	bash bin/support/githook.sh
 
 proto:
 	bash bin/app/proto.sh
+
 database-start:
 	bash bin/database/start.sh
 
