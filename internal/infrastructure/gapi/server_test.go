@@ -4,6 +4,7 @@ import (
 	"context"
 	"degops-svc-golden/internal/infrastructure/clients"
 	"degops-svc-golden/internal/infrastructure/gapi"
+	testrepository "degops-svc-golden/internal/test"
 	"net"
 	"testing"
 
@@ -13,9 +14,21 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/credentials/insecure"
 	"google.golang.org/grpc/status"
+	"google.golang.org/protobuf/types/known/emptypb"
 )
 
 const testPostgresDSN = "postgres://postgres:postgres@localhost:5432/service_changes?sslmode=disable"
+
+func TestHealthy(t *testing.T) {
+	repository := testrepository.NewRepositoryStubSpy()
+	server := gapi.NewServer(repository)
+
+	response, err := server.Healthy(t.Context(), &emptypb.Empty{})
+
+	require.NoError(t, err)
+	assert.True(t, repository.PingCalled)
+	assert.Equal(t, "ok", response.Metrics.AsMap()["database"])
+}
 
 func TestChangeServiceEndToEnd(t *testing.T) {
 	repository, err := clients.NewPostgresRepository(testPostgresDSN)

@@ -1,6 +1,7 @@
 package test
 
 import (
+	"context"
 	"degops-svc-golden/internal/domain/models"
 	"degops-svc-golden/internal/domain/types"
 	"errors"
@@ -8,6 +9,7 @@ import (
 )
 
 type RepositoryStubSpy struct {
+	PingCalled   bool
 	SaveCalled   bool
 	UpdateCalled bool
 	GetCalled    bool
@@ -17,12 +19,18 @@ type RepositoryStubSpy struct {
 
 func NewRepositoryStubSpy() *RepositoryStubSpy {
 	return &RepositoryStubSpy{
+		PingCalled:   false,
 		SaveCalled:   false,
 		UpdateCalled: false,
 		GetCalled:    false,
 		DeleteCalled: false,
 		ListCalled:   false,
 	}
+}
+
+func (r *RepositoryStubSpy) Ping(ctx context.Context) error {
+	r.PingCalled = true
+	return nil
 }
 
 func (r *RepositoryStubSpy) Save(model *models.Change) error {

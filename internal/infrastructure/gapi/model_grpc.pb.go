@@ -20,6 +20,7 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
+	ChangeService_Healthy_FullMethodName    = "/degops.svc.golden.ChangeService/Healthy"
 	ChangeService_Create_FullMethodName     = "/degops.svc.golden.ChangeService/Create"
 	ChangeService_Update_FullMethodName     = "/degops.svc.golden.ChangeService/Update"
 	ChangeService_Get_FullMethodName        = "/degops.svc.golden.ChangeService/Get"
@@ -31,6 +32,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type ChangeServiceClient interface {
+	Healthy(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HealthyResponse, error)
 	Create(ctx context.Context, in *CreateChangeRequest, opts ...grpc.CallOption) (*CreateChangeResponse, error)
 	Update(ctx context.Context, in *UpdateChangeRequest, opts ...grpc.CallOption) (*emptypb.Empty, error)
 	Get(ctx context.Context, in *GetChangeRequest, opts ...grpc.CallOption) (*Change, error)
@@ -44,6 +46,16 @@ type changeServiceClient struct {
 
 func NewChangeServiceClient(cc grpc.ClientConnInterface) ChangeServiceClient {
 	return &changeServiceClient{cc}
+}
+
+func (c *changeServiceClient) Healthy(ctx context.Context, in *emptypb.Empty, opts ...grpc.CallOption) (*HealthyResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(HealthyResponse)
+	err := c.cc.Invoke(ctx, ChangeService_Healthy_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 func (c *changeServiceClient) Create(ctx context.Context, in *CreateChangeRequest, opts ...grpc.CallOption) (*CreateChangeResponse, error) {
@@ -100,6 +112,7 @@ func (c *changeServiceClient) ListByUser(ctx context.Context, in *ListChangesByU
 // All implementations must embed UnimplementedChangeServiceServer
 // for forward compatibility.
 type ChangeServiceServer interface {
+	Healthy(context.Context, *emptypb.Empty) (*HealthyResponse, error)
 	Create(context.Context, *CreateChangeRequest) (*CreateChangeResponse, error)
 	Update(context.Context, *UpdateChangeRequest) (*emptypb.Empty, error)
 	Get(context.Context, *GetChangeRequest) (*Change, error)
@@ -115,6 +128,9 @@ type ChangeServiceServer interface {
 // pointer dereference when methods are called.
 type UnimplementedChangeServiceServer struct{}
 
+func (UnimplementedChangeServiceServer) Healthy(context.Context, *emptypb.Empty) (*HealthyResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method Healthy not implemented")
+}
 func (UnimplementedChangeServiceServer) Create(context.Context, *CreateChangeRequest) (*CreateChangeResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method Create not implemented")
 }
@@ -149,6 +165,24 @@ func RegisterChangeServiceServer(s grpc.ServiceRegistrar, srv ChangeServiceServe
 		t.testEmbeddedByValue()
 	}
 	s.RegisterService(&ChangeService_ServiceDesc, srv)
+}
+
+func _ChangeService_Healthy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(emptypb.Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ChangeServiceServer).Healthy(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ChangeService_Healthy_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ChangeServiceServer).Healthy(ctx, req.(*emptypb.Empty))
+	}
+	return interceptor(ctx, in, info, handler)
 }
 
 func _ChangeService_Create_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
@@ -248,6 +282,10 @@ var ChangeService_ServiceDesc = grpc.ServiceDesc{
 	ServiceName: "degops.svc.golden.ChangeService",
 	HandlerType: (*ChangeServiceServer)(nil),
 	Methods: []grpc.MethodDesc{
+		{
+			MethodName: "Healthy",
+			Handler:    _ChangeService_Healthy_Handler,
+		},
 		{
 			MethodName: "Create",
 			Handler:    _ChangeService_Create_Handler,

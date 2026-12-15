@@ -10,6 +10,7 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
+	structpb "google.golang.org/protobuf/types/known/structpb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
@@ -471,11 +472,55 @@ func (x *ListChangesByUserResponse) GetChanges() []*Change {
 	return nil
 }
 
+type HealthyResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Metrics       *structpb.Struct       `protobuf:"bytes,1,opt,name=metrics,proto3" json:"metrics,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *HealthyResponse) Reset() {
+	*x = HealthyResponse{}
+	mi := &file_model_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *HealthyResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*HealthyResponse) ProtoMessage() {}
+
+func (x *HealthyResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_model_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use HealthyResponse.ProtoReflect.Descriptor instead.
+func (*HealthyResponse) Descriptor() ([]byte, []int) {
+	return file_model_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *HealthyResponse) GetMetrics() *structpb.Struct {
+	if x != nil {
+		return x.Metrics
+	}
+	return nil
+}
+
 var File_model_proto protoreflect.FileDescriptor
 
 const file_model_proto_rawDesc = "" +
 	"\n" +
-	"\vmodel.proto\x12\x11degops.svc.golden\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\"\xf1\x01\n" +
+	"\vmodel.proto\x12\x11degops.svc.golden\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1cgoogle/protobuf/struct.proto\"\xf1\x01\n" +
 	"\x06Change\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\tR\x02id\x12\x17\n" +
 	"\auser_id\x18\x02 \x01(\tR\x06userId\x12\x12\n" +
@@ -505,8 +550,11 @@ const file_model_proto_rawDesc = "" +
 	"\x18ListChangesByUserRequest\x12\x17\n" +
 	"\auser_id\x18\x01 \x01(\tR\x06userId\"P\n" +
 	"\x19ListChangesByUserResponse\x123\n" +
-	"\achanges\x18\x01 \x03(\v2\x19.degops.svc.golden.ChangeR\achanges2\xae\x03\n" +
-	"\rChangeService\x12Y\n" +
+	"\achanges\x18\x01 \x03(\v2\x19.degops.svc.golden.ChangeR\achanges\"D\n" +
+	"\x0fHealthyResponse\x121\n" +
+	"\ametrics\x18\x01 \x01(\v2\x17.google.protobuf.StructR\ametrics2\xf5\x03\n" +
+	"\rChangeService\x12E\n" +
+	"\aHealthy\x12\x16.google.protobuf.Empty\x1a\".degops.svc.golden.HealthyResponse\x12Y\n" +
 	"\x06Create\x12&.degops.svc.golden.CreateChangeRequest\x1a'.degops.svc.golden.CreateChangeResponse\x12H\n" +
 	"\x06Update\x12&.degops.svc.golden.UpdateChangeRequest\x1a\x16.google.protobuf.Empty\x12E\n" +
 	"\x03Get\x12#.degops.svc.golden.GetChangeRequest\x1a\x19.degops.svc.golden.Change\x12H\n" +
@@ -526,7 +574,7 @@ func file_model_proto_rawDescGZIP() []byte {
 	return file_model_proto_rawDescData
 }
 
-var file_model_proto_msgTypes = make([]protoimpl.MessageInfo, 8)
+var file_model_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_model_proto_goTypes = []any{
 	(*Change)(nil),                    // 0: degops.svc.golden.Change
 	(*CreateChangeRequest)(nil),       // 1: degops.svc.golden.CreateChangeRequest
@@ -536,28 +584,33 @@ var file_model_proto_goTypes = []any{
 	(*DeleteChangeRequest)(nil),       // 5: degops.svc.golden.DeleteChangeRequest
 	(*ListChangesByUserRequest)(nil),  // 6: degops.svc.golden.ListChangesByUserRequest
 	(*ListChangesByUserResponse)(nil), // 7: degops.svc.golden.ListChangesByUserResponse
-	(*timestamppb.Timestamp)(nil),     // 8: google.protobuf.Timestamp
-	(*emptypb.Empty)(nil),             // 9: google.protobuf.Empty
+	(*HealthyResponse)(nil),           // 8: degops.svc.golden.HealthyResponse
+	(*timestamppb.Timestamp)(nil),     // 9: google.protobuf.Timestamp
+	(*structpb.Struct)(nil),           // 10: google.protobuf.Struct
+	(*emptypb.Empty)(nil),             // 11: google.protobuf.Empty
 }
 var file_model_proto_depIdxs = []int32{
-	8, // 0: degops.svc.golden.Change.created_at:type_name -> google.protobuf.Timestamp
-	8, // 1: degops.svc.golden.Change.updated_at:type_name -> google.protobuf.Timestamp
-	0, // 2: degops.svc.golden.ListChangesByUserResponse.changes:type_name -> degops.svc.golden.Change
-	1, // 3: degops.svc.golden.ChangeService.Create:input_type -> degops.svc.golden.CreateChangeRequest
-	3, // 4: degops.svc.golden.ChangeService.Update:input_type -> degops.svc.golden.UpdateChangeRequest
-	4, // 5: degops.svc.golden.ChangeService.Get:input_type -> degops.svc.golden.GetChangeRequest
-	5, // 6: degops.svc.golden.ChangeService.Delete:input_type -> degops.svc.golden.DeleteChangeRequest
-	6, // 7: degops.svc.golden.ChangeService.ListByUser:input_type -> degops.svc.golden.ListChangesByUserRequest
-	2, // 8: degops.svc.golden.ChangeService.Create:output_type -> degops.svc.golden.CreateChangeResponse
-	9, // 9: degops.svc.golden.ChangeService.Update:output_type -> google.protobuf.Empty
-	0, // 10: degops.svc.golden.ChangeService.Get:output_type -> degops.svc.golden.Change
-	9, // 11: degops.svc.golden.ChangeService.Delete:output_type -> google.protobuf.Empty
-	7, // 12: degops.svc.golden.ChangeService.ListByUser:output_type -> degops.svc.golden.ListChangesByUserResponse
-	8, // [8:13] is the sub-list for method output_type
-	3, // [3:8] is the sub-list for method input_type
-	3, // [3:3] is the sub-list for extension type_name
-	3, // [3:3] is the sub-list for extension extendee
-	0, // [0:3] is the sub-list for field type_name
+	9,  // 0: degops.svc.golden.Change.created_at:type_name -> google.protobuf.Timestamp
+	9,  // 1: degops.svc.golden.Change.updated_at:type_name -> google.protobuf.Timestamp
+	0,  // 2: degops.svc.golden.ListChangesByUserResponse.changes:type_name -> degops.svc.golden.Change
+	10, // 3: degops.svc.golden.HealthyResponse.metrics:type_name -> google.protobuf.Struct
+	11, // 4: degops.svc.golden.ChangeService.Healthy:input_type -> google.protobuf.Empty
+	1,  // 5: degops.svc.golden.ChangeService.Create:input_type -> degops.svc.golden.CreateChangeRequest
+	3,  // 6: degops.svc.golden.ChangeService.Update:input_type -> degops.svc.golden.UpdateChangeRequest
+	4,  // 7: degops.svc.golden.ChangeService.Get:input_type -> degops.svc.golden.GetChangeRequest
+	5,  // 8: degops.svc.golden.ChangeService.Delete:input_type -> degops.svc.golden.DeleteChangeRequest
+	6,  // 9: degops.svc.golden.ChangeService.ListByUser:input_type -> degops.svc.golden.ListChangesByUserRequest
+	8,  // 10: degops.svc.golden.ChangeService.Healthy:output_type -> degops.svc.golden.HealthyResponse
+	2,  // 11: degops.svc.golden.ChangeService.Create:output_type -> degops.svc.golden.CreateChangeResponse
+	11, // 12: degops.svc.golden.ChangeService.Update:output_type -> google.protobuf.Empty
+	0,  // 13: degops.svc.golden.ChangeService.Get:output_type -> degops.svc.golden.Change
+	11, // 14: degops.svc.golden.ChangeService.Delete:output_type -> google.protobuf.Empty
+	7,  // 15: degops.svc.golden.ChangeService.ListByUser:output_type -> degops.svc.golden.ListChangesByUserResponse
+	10, // [10:16] is the sub-list for method output_type
+	4,  // [4:10] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_model_proto_init() }
@@ -571,7 +624,7 @@ func file_model_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_model_proto_rawDesc), len(file_model_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   8,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

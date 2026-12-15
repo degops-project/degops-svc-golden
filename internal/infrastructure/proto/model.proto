@@ -6,6 +6,7 @@ option go_package = "degops-svc-golden/internal/infrastructure/gapi;gapi";
 
 import "google/protobuf/timestamp.proto";
 import "google/protobuf/empty.proto";
+import "google/protobuf/struct.proto";
 
 message Change {
   string id = 1;
@@ -51,7 +52,12 @@ message ListChangesByUserResponse {
   repeated Change changes = 1;
 }
 
+message HealthyResponse {
+  google.protobuf.Struct metrics = 1;
+}
+
 service ChangeService {
+  rpc Healthy(google.protobuf.Empty) returns (HealthyResponse);
   rpc Create(CreateChangeRequest) returns (CreateChangeResponse);
   rpc Update(UpdateChangeRequest) returns (google.protobuf.Empty);
   rpc Get(GetChangeRequest) returns (Change);

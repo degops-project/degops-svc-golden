@@ -1,6 +1,7 @@
 package clients
 
 import (
+	"context"
 	"degops-svc-golden/internal/domain/models"
 	"degops-svc-golden/internal/domain/persistence"
 	"degops-svc-golden/internal/domain/types"
@@ -55,6 +56,15 @@ func NewPostgresRepository(dsn string) (*PostgresRepository, error) {
 	}
 
 	return &PostgresRepository{db: db}, nil
+}
+
+func (r *PostgresRepository) Ping(ctx context.Context) error {
+	sqlDB, err := r.db.DB()
+	if err != nil {
+		return err
+	}
+
+	return sqlDB.PingContext(ctx)
 }
 
 func (r *PostgresRepository) Save(model *models.Change) error {

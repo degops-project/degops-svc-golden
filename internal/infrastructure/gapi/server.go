@@ -12,6 +12,7 @@ import (
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
+	"google.golang.org/protobuf/types/known/structpb"
 	"google.golang.org/protobuf/types/known/timestamppb"
 )
 
@@ -24,6 +25,7 @@ var (
 type Server struct {
 	UnimplementedChangeServiceServer
 
+	repository        persistence.Repository
 	createUseCase     *application.CreateUseCase
 	updateUseCase     *application.UpdateUseCase
 	getUseCase        *application.GetUseCase
@@ -33,12 +35,28 @@ type Server struct {
 
 func NewServer(repository persistence.Repository) *Server {
 	return &Server{
+		repository:        repository,
 		createUseCase:     application.NewCreateUseCase(repository),
 		updateUseCase:     application.NewUpdateUseCase(repository),
 		getUseCase:        application.NewGetUseCase(repository),
 		deleteUseCase:     application.NewDeleteUseCase(repository),
 		listByUserUseCase: application.NewListByUserUseCase(repository),
 	}
+}
+
+func (s *Server) Healthy(ctx context.Context, _ *emptypb.Empty) (*HealthyResponse, error) {
+	if err := s.repository.Ping(ctx); err != nil {
+		return nil, status.Error(codes.Internal, "database ping failed")
+	}
+
+	metrics, err := structpb.NewStruct(map[string]any{
+		"database": "ok",
+	})
+	if err != nil {
+		return nil, status.Error(codes.Internal, "create health metrics")
+	}
+
+	return &HealthyResponse{Metrics: metrics}, nil
 }
 
 func (s *Server) Create(_ context.Context, request *CreateChangeRequest) (*CreateChangeResponse, error) {
