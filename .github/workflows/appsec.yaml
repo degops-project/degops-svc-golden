@@ -24,4 +24,8 @@ jobs:
       - name: Run Gosec Security Scanner
         uses: securego/gosec@master
         with:
-          args: ./...          
+          args: ./...
+      - uses: actions/setup-go@v7
+        with:
+          go-version: 1.27.5
+      - run: go test -v ./...
