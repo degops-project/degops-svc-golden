@@ -21,3 +21,7 @@ jobs:
         with:
           args: --severity-threshold=high
           command: code test          
+      - name: Run Gosec Security Scanner
+        uses: securego/gosec@master
+        with:
+          args: ./...          
