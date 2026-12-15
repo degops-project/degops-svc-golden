@@ -20,3 +20,7 @@ func NewSlug(value string) (Slug, error) {
 
 	return Slug{value: value}, nil
 }
+
+func (s Slug) Value() string {
+	return s.value
+}
