@@ -9,6 +9,6 @@ type Repository interface {
 	Save(model *models.Change) error
 	Update(model *models.Change) error
 	Get(id *types.Id) (*models.Change, error)
-	Delete(model *models.Change) error
+	Delete(id *types.Id) error
 	ListByUserId(userId *types.Id) ([]*models.Change, error)
 }

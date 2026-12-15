@@ -70,7 +70,7 @@ func (r *RepositoryStubSpy) GetHaveBeenCalled() bool {
 	return result
 }
 
-func (r *RepositoryStubSpy) Delete(model *models.Change) error {
+func (r *RepositoryStubSpy) Delete(id *types.Id) error {
 	r.DeleteCalled = true
 	return nil
 }
