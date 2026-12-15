@@ -66,3 +66,7 @@ func IsUUIDV4(value string) error {
 
 	return nil
 }
+
+func (i Id) Value() string {
+	return i.value
+}
