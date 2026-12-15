@@ -56,7 +56,7 @@ func TestCreate_ItShouldResultAnErrorOnInvalidTags(t *testing.T) {
 }
 
 func TestCreate_ItShouldResultAnErrorOnInvalidTagsAndSlug(t *testing.T) {
-	result, err := createSut.Execute(test.NOT_VALID_USER_ID, test.NOT_VALID_SLUG, test.VALID_DESCRIPTION, test.NOT_VALID_TAGS)
+	result, err := createSut.Execute(test.VALID_USER_ID, test.NOT_VALID_SLUG, test.VALID_DESCRIPTION, test.NOT_VALID_TAGS)
 
 	assert.Nil(t, result)
 	assert.ErrorIs(t, err, types.ErrInvalidSlug)

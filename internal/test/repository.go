@@ -3,6 +3,8 @@ package test
 import (
 	"degops-svc-golden/internal/domain/models"
 	"degops-svc-golden/internal/domain/types"
+	"errors"
+	"time"
 )
 
 type RepositoryStubSpy struct {
@@ -51,7 +53,13 @@ func (r *RepositoryStubSpy) UpdateHaveBeenCalled() bool {
 
 func (r *RepositoryStubSpy) Get(id *types.Id) (*models.Change, error) {
 	r.GetCalled = true
-	return nil, nil
+
+	resource, errs := models.NewExistingChange(VALID_ID, VALID_USER_ID, VALID_SLUG, VALID_DESCRIPTION, VALID_TAGS, time.Now(), time.Now())
+	if len(errs) > 0 {
+		return nil, errors.Join(errs...)
+	}
+
+	return resource, nil
 }
 
 func (r *RepositoryStubSpy) GetHaveBeenCalled() bool {
