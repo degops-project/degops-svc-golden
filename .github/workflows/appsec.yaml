@@ -3,29 +3,39 @@ on:
   push:
     branches:
       - main
+
 jobs:
   appsec:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@master
+      - uses: actions/checkout@v4
+
+      - name: Set up Go
+        uses: actions/setup-go@v7
+        with:
+          go-version: "1.27.5"
+
       - name: Run Snyk to check for vulnerabilities
         uses: snyk/actions/golang@master
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
           args: --severity-threshold=high
+
       - name: Run Snyk code test to check for vulnerabilities in code
         uses: snyk/actions/golang@master
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
           args: --severity-threshold=high
-          command: code test          
+          command: code test
+
       - name: Run Gosec Security Scanner
         uses: securego/gosec@master
+        env:
+          GOTOOLCHAIN: auto
         with:
           args: ./...
-      - uses: actions/setup-go@v7
-        with:
-          go-version: 1.27.5
-      - run: go test -v ./...
+
+      - name: Run tests
+        run: go test -v ./...
