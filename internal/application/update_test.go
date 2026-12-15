@@ -40,3 +40,11 @@ func TestUpdate_ItShouldResultAnErrorOnInvalidTags(t *testing.T) {
 	assert.ErrorIs(t, err, types.ErrInvalidTags)
 	assert.False(t, updateRepository.UpdateHaveBeenCalled())
 }
+
+func TestUpdate_ItShouldResultAnErrorOnInvalidTagsAndSlug(t *testing.T) {
+	err := updateSut.Execute(test.VALID_ID, test.NOT_VALID_SLUG, test.VALID_DESCRIPTION, test.NOT_VALID_TAGS)
+
+	assert.ErrorIs(t, err, types.ErrInvalidSlug)
+	assert.ErrorIs(t, err, types.ErrInvalidTags)
+	assert.False(t, updateRepository.UpdateHaveBeenCalled())
+}

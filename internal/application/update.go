@@ -3,6 +3,7 @@ package application
 import (
 	"degops-svc-golden/internal/domain/persistence"
 	"degops-svc-golden/internal/domain/types"
+	"errors"
 	"time"
 )
 
@@ -25,25 +26,31 @@ func (c *UpdateUseCase) Execute(id, slug, description, tags string) error {
 	if err != nil {
 		return err
 	}
-	resource.UpdatedAt = time.Now()
 
+	var errs []error
 	validSlug, err := types.NewSlug(slug)
 	if err != nil {
-		return err
+		errs = append(errs, err)
 	}
-	resource.Name = validSlug
 
 	validDescription, err := types.NewDescription(description)
 	if err != nil {
-		return err
+		errs = append(errs, err)
 	}
-	resource.Description = validDescription
 
 	validTags, err := types.NewTags(tags)
 	if err != nil {
-		return err
+		errs = append(errs, err)
 	}
+
+	resource.UpdatedAt = time.Now()
+	resource.Name = validSlug
+	resource.Description = validDescription
 	resource.Tags = validTags
+
+	if len(errs) > 0 {
+		return errors.Join(errs...)
+	}
 
 	if err := c.repository.Update(resource); err != nil {
 		return err
