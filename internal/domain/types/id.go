@@ -13,7 +13,7 @@ type Id struct {
 }
 
 func NewId(value string) (Id, error) {
-	if IsUUIDV4(value) != nil {
+	if !IsUUIDV4(value) {
 		return Id{}, ErrInvalidId
 	}
 
@@ -42,10 +42,10 @@ func GenerateUUIDV4() (string, error) {
 		uuid[0:4], uuid[4:6], uuid[6:8], uuid[8:10], uuid[10:16]), nil
 }
 
-func IsUUIDV4(value string) error {
+func IsUUIDV4(value string) bool {
 	if len(value) != 36 || value[8] != '-' || value[13] != '-' ||
 		value[18] != '-' || value[23] != '-' || value[14] != '4' {
-		return ErrInvalidId
+		return false
 	}
 
 	for i := 0; i < len(value); i++ {
@@ -55,16 +55,16 @@ func IsUUIDV4(value string) error {
 		if !((value[i] >= '0' && value[i] <= '9') ||
 			(value[i] >= 'a' && value[i] <= 'f') ||
 			(value[i] >= 'A' && value[i] <= 'F')) {
-			return ErrInvalidId
+			return false
 		}
 	}
 
 	if value[19] != '8' && value[19] != '9' && value[19] != 'a' &&
 		value[19] != 'b' && value[19] != 'A' && value[19] != 'B' {
-		return ErrInvalidId
+		return false
 	}
 
-	return nil
+	return true
 }
 
 func (i Id) Value() string {
