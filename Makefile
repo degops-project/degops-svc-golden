@@ -5,6 +5,8 @@ git-hook:
 	cp etc/pre-commit .git/hooks/pre-commit
 	chmod +x .git/hooks/pre-commit
 
+proto:
+	bash bin/app/proto.sh
 database-start:
 	bash bin/database/start.sh
 
