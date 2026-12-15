@@ -6,13 +6,13 @@ import (
 	"degops-svc-golden/internal/domain/models"
 	"degops-svc-golden/internal/domain/persistence"
 	"degops-svc-golden/internal/domain/types"
+	"degops-svc-golden/internal/infrastructure/clients"
 	"errors"
 
 	"google.golang.org/grpc/codes"
 	"google.golang.org/grpc/status"
 	"google.golang.org/protobuf/types/known/emptypb"
 	"google.golang.org/protobuf/types/known/timestamppb"
-	"gorm.io/gorm"
 )
 
 var _ ChangeServiceServer = (*Server)(nil)
@@ -139,7 +139,7 @@ func toGRPCError(err error) error {
 		errors.Is(err, types.ErrInvalidTags),
 		errors.Is(err, types.ErrTooManyTags):
 		return status.Error(codes.InvalidArgument, err.Error())
-	case errors.Is(err, gorm.ErrRecordNotFound):
+	case errors.Is(err, clients.ErrRecordNotFound):
 		return status.Error(codes.NotFound, "change not found")
 	default:
 		return status.Error(codes.Internal, "internal server error")
