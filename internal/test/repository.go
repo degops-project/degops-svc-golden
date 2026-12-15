@@ -85,7 +85,10 @@ func (r *RepositoryStubSpy) DeleteHaveBeenCalled() bool {
 
 func (r *RepositoryStubSpy) ListByUserId(userId *types.Id) ([]*models.Change, error) {
 	r.ListCalled = true
-	return nil, nil
+
+	resource, _ := models.NewExistingChange(VALID_ID, VALID_USER_ID, VALID_SLUG, VALID_DESCRIPTION, VALID_TAGS, time.Now(), time.Now())
+
+	return []*models.Change{resource}, nil
 }
 
 func (r *RepositoryStubSpy) ListHaveBeenCalled() bool {
