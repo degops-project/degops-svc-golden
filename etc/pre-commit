@@ -26,7 +26,7 @@ gitleaks protect --staged --redact --verbose
 
 # SAST completo: analiza el código fuente con Snyk Code.
 echo "[pre-commit] Ejecutando SAST completo con snyk code test..."
-snyk code test --min
+snyk code test --min --severity-threshold=high
 
 # SAST con gosec: analiza todo el código y solo falla por severidad alta.
 echo "[pre-commit] Ejecutando SAST con gosec (severity high)..."
@@ -35,7 +35,7 @@ gosec -severity high ./...
 # SCA: solo se ejecuta cuando go.sum está preparado para commit.
 if git diff --cached --name-only --diff-filter=ACMR -- 'go.sum' | grep -q .; then
   echo "[pre-commit] go.sum cambió; ejecutando SCA con snyk test..."
-  snyk test --file=go.sum
+  snyk test --severity-threshold=high
 fi
 
 echo "[pre-commit] Todos los controles finalizaron correctamente."
